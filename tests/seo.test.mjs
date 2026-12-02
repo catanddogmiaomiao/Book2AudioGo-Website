@@ -103,10 +103,10 @@ try {
   }
 
   const storePages = [
-    ["/pricing", "Pricing", "US$9.99"],
+    ["/pricing", "Pricing", "US$39.99"],
     ["/terms", "Terms of Service", "GUO XINYU"],
-    ["/privacy", "Privacy Policy", "https://www.paddle.com/legal/privacy"],
-    ["/refunds", "Refund Policy", "https://paddle.net/"],
+    ["/privacy", "Privacy Policy", "Cloudflare"],
+    ["/refunds", "Refund Policy", "Book2Audio GO Pro"],
   ];
   for (const [path, heading, expected] of storePages) {
     const result = await worker.dispatchFetch("https://book2audiogo.com" + path);
