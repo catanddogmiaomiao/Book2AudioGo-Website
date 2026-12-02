@@ -21,6 +21,8 @@ type Profile = {
   purchases?: { id: string; state: string; code_tail: string; redeemed_at?: number }[];
   live_purchases?: { transaction_id: string; status: string; completed_at?: number }[];
   sandbox_purchases?: { transaction_id: string; status: string; completed_at?: number }[];
+  dorami_offers?: { id: string; display_name: string; duration_months: number | null; amount: number; currency: string }[];
+  dorami_orders?: { id: string; state: string; mode: string; completed_at?: number; duration_months: number | null }[];
 };
 
 class ApiError extends Error {
@@ -74,6 +76,7 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
   const avatarFile = useRef<HTMLInputElement>(null);
   const avatarMenu = useRef<HTMLDetailsElement>(null);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [offerId, setOfferId] = useState("");
   const [busy, setBusy] = useState(true);
   const [message, setMessage] = useState<Message | "">("");
   const [problem, setProblem] = useState(false);
@@ -116,6 +119,41 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
     }, 1000);
     return () => window.clearInterval(timer);
   }, [resendAt]);
+
+  const signedInUsername = profile?.user.username;
+  useEffect(() => {
+    const order = new URLSearchParams(window.location.search).get("order");
+    if (!signedInUsername || !order || !/^[0-9a-f-]{36}$/.test(order)) return;
+    let active = true, attempts = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    async function check() {
+      try {
+        const status = await api<{state:string}>("orders/" + order);
+        if (!active) return;
+        if (status.state === "completed") {
+          const latest = await api<Profile>("profile");
+          if (active) { setProfile(latest); setProblem(false); setMessage("Payment confirmed. Refresh your device license in the app."); }
+          return;
+        }
+        if (status.state === "revoked" || status.state === "canceled") return;
+        setMessage("Waiting for server payment confirmation.");
+        if (++attempts < 60) timer = setTimeout(check, 3000);
+      } catch { if (active) {setProblem(true);setMessage("Account service unavailable.");} }
+    }
+    void check();
+    return () => {active = false;clearTimeout(timer);};
+  }, [signedInUsername]);
+
+  function purchase() {
+    const selected = offerId || profile?.dorami_offers?.[0]?.id;
+    if (!selected) return;
+    void run(async () => {
+      const checkout = await api<{checkout_url:string;mode:string}>("checkout", {offer_id:selected});
+      const destination = new URL(checkout.checkout_url);
+      if (destination.protocol !== "https:" || !(destination.hostname === "creem.io" || destination.hostname.endsWith(".creem.io"))) throw Error("Invalid checkout URL");
+      window.location.assign(destination.href);
+    });
+  }
 
   async function run(action: () => Promise<void>) {
     if (busy) return;
@@ -239,11 +277,12 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
     completed: t("Paid"), revoked: t("Access revoked"),
     redeemed: t("Redeemed"), refunded: t("Refunded"), issued: t("Unclaimed"),
   };
-  const canUpgrade = profile?.plan === "free" && !profile.single_device_pro && !profile.entitlements?.length;
+  const canUpgrade = profile && !profile.single_device_pro && !profile.entitlements?.length;
   const linkedDevices = profile?.devices?.length ?? 0;
   const payments = [
     ...(profile?.live_purchases ?? []).map(row => ({ ...row, label: t("One-device PRO") })),
     ...(profile?.sandbox_purchases ?? []).map(row => ({ ...row, label: t("Paddle sandbox") })),
+    ...(profile?.dorami_orders ?? []).map(row => ({transaction_id:row.id,status:row.state,completed_at:row.completed_at,label:"Creem · "+(row.duration_months ? row.duration_months+" "+t("months") : t("Perpetual PRO license"))})),
   ].sort((a, b) => (b.completed_at ?? 0) - (a.completed_at ?? 0));
 
   return <main className="accountSite" lang={htmlLang(lang)}>
@@ -325,7 +364,13 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
         </section>
         {canUpgrade && upgradeOpen && <section className="accountCard">
           <h2>{t("Get PRO")}</h2>
-          <button className="accountOutline" disabled>{t("Buy PRO (not yet available)")}</button>
+          {profile.dorami_offers?.length ? <div className="accountFieldRow">
+            <label>{t("Choose a license")}<select value={offerId || profile.dorami_offers[0].id} onChange={event=>setOfferId(event.target.value)}>
+              {profile.dorami_offers.map(offer=><option value={offer.id} key={offer.id}>{offer.display_name} · {new Intl.NumberFormat(htmlLang(lang),{style:"currency",currency:offer.currency}).format(offer.amount/100)}</option>)}
+            </select></label>
+            <p>{t("One-time payment. No automatic renewal.")}</p>
+            <button className="accountOutline" disabled={busy} onClick={purchase}>{t("Buy PRO")}</button>
+          </div> : <button className="accountOutline" disabled>{t("Buy PRO (not yet available)")}</button>}
           <details className="accountRedemption">
             <summary>{t("Use a redemption code")}</summary>
             <form onSubmit={redeem}><fieldset disabled={busy}>

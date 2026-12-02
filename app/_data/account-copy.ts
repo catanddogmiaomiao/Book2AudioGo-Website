@@ -78,6 +78,12 @@ export const accountCopy = {
   "PRO until {date}": ["PRO 有效期至 {date}","PRO 有効期限：{date}","PRO 만료일: {date}","PRO jusqu’au {date}","PRO hasta el {date}"],
   "Linked: {count} · Device limit: {limit}": ["已绑定 {count} 台，最多可绑定 {limit} 台。","登録済み：{count} 台、上限：{limit} 台","연결된 기기 {count}대 · 최대 {limit}대","Appareils associés : {count} · Maximum : {limit}","Vinculados: {count} · Máximo: {limit}"],
   "After unlinking, you can switch devices once the offline license expires (within 24 hours). Continue?": ["解绑后需等旧设备离线授权到期（最长 24 小时）才能换机。继续吗？","解除後は旧端末のオフラインライセンスが切れてから（最長24時間）端末を変更できます。続行しますか？","연결 해제 후 기존 오프라인 라이선스가 만료되면(최대 24시간) 기기를 바꿀 수 있습니다. 계속할까요?","Après dissociation, attendez l’expiration de la licence hors ligne (24 h maximum) pour changer d’appareil. Continuer ?","Tras desvincularlo, podrás cambiar de dispositivo cuando caduque la licencia sin conexión (hasta 24 horas). ¿Continuar?"],
+  "Choose a license": ["选择授权方案", "ライセンスを選択", "이용권 선택", "Choisir une licence", "Elige una licencia"],
+  "Buy PRO": ["购买 PRO", "PRO を購入", "PRO 구매", "Acheter PRO", "Comprar PRO"],
+  "months": ["个月", "か月", "개월", "mois", "meses"],
+  "One-time payment. No automatic renewal.": ["一次性付款，不自动续费。", "1回のお支払い。自動更新なし。", "일회성 결제. 자동 갱신 없음.", "Paiement unique, sans renouvellement automatique.", "Pago único, sin renovación automática."],
+  "Payment confirmed. Refresh your device license in the app.": ["付款已由服务器确认，请在软件中刷新本机授权。", "支払いをサーバーで確認しました。アプリでライセンスを更新してください。", "서버에서 결제를 확인했습니다. 앱에서 기기 이용권을 새로 고치세요.", "Paiement confirmé par le serveur. Actualisez la licence dans l’application.", "Pago confirmado por el servidor. Actualiza la licencia en la aplicación."],
+  "Waiting for server payment confirmation.": ["正在等待服务器确认付款。", "サーバーでの支払い確認を待っています。", "서버의 결제 확인을 기다리는 중입니다.", "En attente de confirmation du paiement par le serveur.", "Esperando la confirmación del pago del servidor."],
 } as const;
 
 export const accountText = localize(accountCopy);

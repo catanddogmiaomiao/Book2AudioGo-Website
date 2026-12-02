@@ -8,6 +8,7 @@
   letter-spacing: -.04em;
 }
 .accountDashboard { display: grid; gap: 16px; }
+.accountFieldRow select { display: block; width: 100%; margin: 10px 0; padding: 12px; color: var(--ink); background: white; border: 1px solid #17333b33; border-radius: 8px; font: inherit; }
 .accountCard {
   padding: clamp(18px, 4vw, 30px);
   background: #fffdf8;

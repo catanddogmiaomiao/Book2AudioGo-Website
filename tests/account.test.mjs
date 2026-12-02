@@ -51,6 +51,10 @@ const worker = new Miniflare({
       return Response.json({ message: "Signed out" });
     }
     if (revoked) return Response.json({ detail: "Expired" }, { status: 401 });
+    if (url.pathname === "/v2/products/book2audiogo/checkout") {
+      assert.deepEqual(await request.json(), {offer_id:"pro-quarter"});
+      return Response.json({checkout_url:"https://creem.io/checkout/synthetic",mode:"live"}, {status:201});
+    }
     if (url.pathname === "/v1/devices/" + device) {
       assert.equal(request.method, "DELETE");
       return Response.json({ message: "Removed" });
@@ -93,6 +97,11 @@ try {
   const profileData = await profile.json();
   assert.equal(profileData.plan, "pro");
   assert.equal(profileData.device_limit, 2);
+  assert.equal((await post("checkout", {offer_id:"pro-quarter"})).status, 401);
+  assert.equal((await post("checkout", {offer_id:"pro-quarter"}, "https://elsewhere.invalid", session)).status, 403);
+  const checkout = await post("checkout", {offer_id:"pro-quarter"}, site, session);
+  assert.equal(checkout.status, 201);
+  assert.deepEqual(await checkout.json(), {checkout_url:"https://creem.io/checkout/synthetic",mode:"live"});
   assert.equal((await request("/api/account/devices/" + device, { method: "DELETE", headers: signed })).status, 403);
   assert.equal((await request("/api/account/devices/" + device, { method: "DELETE", headers: { ...signed, Origin: site } })).status, 200);
   assert.equal((await request("/api/account/licenses/refresh", { headers: signed })).status, 404);

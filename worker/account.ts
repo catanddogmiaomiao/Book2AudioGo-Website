@@ -2,6 +2,7 @@ const SERVICE = "https://accounts.book2audiogo.com";
 const COOKIE = "__Host-b2a_session";
 const TOKEN = /^[A-Za-z0-9_-]{40,100}$/;
 const DEVICE = /^\/api\/account\/devices\/([A-Za-z0-9_-]{20,80})$/;
+const ORDER = /^\/api\/account\/orders\/([a-zA-Z0-9-]{1,80})$/;
 const LIMIT = 16384;
 const headers = {
   "Cache-Control": "no-store",
@@ -19,6 +20,7 @@ const routes: Record<string, { method: string; path: string; auth?: boolean; ses
   "/api/account/password-reset/complete": { method: "POST", path: "/v1/auth/password-reset/complete" },
   "/api/account/logout": { method: "POST", path: "/v1/auth/logout", auth: true },
   "/api/account/redeem": { method: "POST", path: "/v1/redemptions", auth: true },
+  "/api/account/checkout": { method: "POST", path: "/v2/products/book2audiogo/checkout", auth: true },
 };
 
 function json(body: unknown, status = 200, cookie?: string) {
@@ -60,7 +62,9 @@ export async function accountRoute(request: Request, db?: D1Database, ctx?: { wa
   const url = new URL(request.url);
   if (!url.pathname.startsWith("/api/account/")) return null;
   const device = DEVICE.exec(url.pathname);
-  const route = device ? { method: "DELETE", path: "/v1/devices/" + device[1], auth: true } : routes[url.pathname];
+  const order = ORDER.exec(url.pathname);
+  const route = device ? { method: "DELETE", path: "/v1/devices/" + device[1], auth: true }
+    : order ? { method: "GET", path: "/v2/products/book2audiogo/orders/" + order[1], auth: true } : routes[url.pathname];
   if (!route) return json({ error: "not_found" }, 404);
   if (request.method !== route.method) return json({ error: "method" }, 405);
   if (request.method !== "GET" && (request.headers.get("Origin") !== url.origin
