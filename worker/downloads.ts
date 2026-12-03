@@ -1,11 +1,11 @@
 import { DurableObject } from "cloudflare:workers";
 import { marketingRoute } from "../app/_data/languages";
-import { RELEASE_DATE, RELEASE_VERSION } from "../app/_data/releases";
+import { DOWNLOAD_FILE_URL, RELEASE_VERSION } from "../app/_data/releases";
 import { hasAdminAccess } from "./admin-auth";
 import { productMetrics, registrationMetrics, registrationUsers } from "./product-metrics";
 
 const VERSION = RELEASE_VERSION;
-const FILE_URL = `https://downloads.book2audiogo.com/releases/${RELEASE_DATE}/Book2AudioGo-${VERSION}-windows-x64-setup.exe`;
+const FILE_URL = DOWNLOAD_FILE_URL;
 const NO_STORE = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 const DAY = 86400000;
 const UTC_OFFSET = 8 * 3600000;

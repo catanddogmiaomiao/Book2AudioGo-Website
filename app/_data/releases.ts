@@ -1,7 +1,8 @@
 import { htmlLang, type Lang } from "./languages";
 
 export const RELEASE_VERSION = "2.0";
-export const RELEASE_DATE = "2026-11-21";
+export const RELEASE_DATE = "2026-12-03";
+export const DOWNLOAD_FILE_URL = "https://downloads.book2audiogo.com/releases/2026-11-21/Book2AudioGo-2.0-windows-x64-setup.exe";
 export const DOWNLOAD_URL = "/download/windows";
 export const releaseDate = (lang: Lang) =>
   new Intl.DateTimeFormat(htmlLang(lang), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(RELEASE_DATE));
@@ -19,7 +20,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "Mises à jour",
     "badge": "Mise à jour Windows",
     "noticeTitle": "La version 2.0 est disponible",
-    "noticeBody": "Mise à jour du 21 novembre 2026. Voix locales, reconnaissance des PDF numérisés et corrections de licence et d’interface.",
+    "noticeBody": "Mise à jour du 3 décembre 2026. Inscription, achats PRO, licences des appareils et historique améliorés.",
     "download": "Télécharger la dernière version Windows",
     "details": "Notes de version et instructions",
     "back": "Retour à l’accueil",
@@ -31,6 +32,8 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "Dernières corrections",
         "items": [
+          "Dorami gère l’inscription avec vérification par e-mail, les comptes, les licences des appareils et quatre offres à paiement unique.",
+          "L’historique affiche la date, l’heure, le montant et le statut du paiement dans un tableau. Messages d’inscription plus clairs et libellés simplifiés.",
           "Correction des demandes répétées d’activation pour certains utilisateurs dont le PRO et l’appareil associé étaient valides. La licence de l’appareil est renouvelée automatiquement en ligne avec le service existant.",
           "Correction de l’icône de bibliothèque absente au démarrage et de ses couleurs au survol et à la sélection.",
           "La fenêtre de reconnaissance du PDF adopte le fond crème de l’application. Le conseil de sélection de quelques pages d’essai a été retiré."
@@ -86,7 +89,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "Actualizaciones",
     "badge": "Actualización de Windows",
     "noticeTitle": "La versión 2.0 ya está disponible",
-    "noticeBody": "Actualizada el 21 de noviembre de 2026. Voces locales, reconocimiento de PDF escaneados y correcciones de licencia e interfaz.",
+    "noticeBody": "Actualizada el 3 de diciembre de 2026. Mejoras en registro, compras PRO, licencias de dispositivos e historial.",
     "download": "Descargar la última versión para Windows",
     "details": "Notas y pasos para actualizar",
     "back": "Volver al inicio",
@@ -98,6 +101,8 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "Últimas correcciones",
         "items": [
+          "Dorami gestiona el registro con correo verificado, las cuentas, las licencias de dispositivos y cuatro planes de pago único.",
+          "El historial muestra fecha, hora, importe y estado del pago en una tabla. Mensajes de registro más claros y textos de cuenta y pago simplificados.",
           "Se corrigieron las solicitudes repetidas de activación para usuarios cuyo PRO y equipo vinculado seguían vigentes. La licencia del equipo se renueva automáticamente en línea y es compatible con el servicio existente.",
           "Se corrigió el icono de biblioteca ausente al iniciar y sus colores al pasar el ratón y seleccionar.",
           "La ventana de reconocimiento de PDF usa el fondo crema de la aplicación. Se eliminó el consejo de elegir unas páginas de prueba."
@@ -153,7 +158,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "更新日志",
     "badge": "Windows 更新",
     "noticeTitle": "2.0 正式版现已可下载",
-    "noticeBody": "2026 年 11 月 21 日更新。本地语音、扫描 PDF 文字识别，以及授权和界面修复。",
+    "noticeBody": "2026 年 12 月 3 日更新。账号注册、PRO 购买、设备授权和购买记录体验更新。",
     "download": "下载最新版 Windows 版",
     "details": "查看更新日志与升级方法",
     "back": "返回首页",
@@ -165,6 +170,8 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "本次修复",
         "items": [
+          "账号服务接入 Dorami，支持邮箱验证注册、账号管理、设备授权，以及四档一次性付款方案。",
+          "购买记录以表格展示付款日期、时间、实付金额与状态；完善注册发送状态及错误提示，简化账号和结账文案。",
           "修复部分 PRO 用户授权仍有效、设备已绑定，却反复要求启用设备的问题。联网时自动更新本机授权，并兼容现有授权服务。",
           "修复软件启动时书库图标不显示，完善悬停和选中时的图标颜色。",
           "PDF 文字识别窗口采用软件的米色背景，删除多余的试识别提示。"
@@ -220,7 +227,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "Updates",
     "badge": "Windows update",
     "noticeTitle": "Version 2.0 is available",
-    "noticeBody": "Updated November 21, 2026. Local voices, scanned PDF recognition, and license and interface fixes.",
+    "noticeBody": "Updated December 3, 2026. Improvements to registration, Pro purchases, device licensing and purchase history.",
     "download": "Download the latest Windows build",
     "details": "Release notes and upgrade steps",
     "back": "Back to home",
@@ -232,6 +239,8 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "Latest fixes",
         "items": [
+          "Dorami powers verified-email registration, account management, device licensing and four one-time Pro purchase options.",
+          "Purchase history shows payment date, time, amount and status in a table. Clearer registration email states and simpler account and checkout labels.",
           "Fixed repeated device-activation prompts for some PRO users whose membership and device binding were still valid. Device licenses renew automatically online and work with the existing license service.",
           "Fixed the missing library icon at startup and improved its hover and selection colors.",
           "The PDF text-recognition window now uses the app’s cream background, with the extra trial-page hint removed."
@@ -287,7 +296,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "更新情報",
     "badge": "Windows 版の更新",
     "noticeTitle": "バージョン 2.0 を公開しました",
-    "noticeBody": "2026年11月21日更新。ローカル音声、スキャン PDF の文字認識、認証と画面表示の修正。",
+    "noticeBody": "2026年12月3日更新。アカウント登録、PRO 購入、デバイス認証と購入履歴を改善。",
     "download": "最新版 Windows 版をダウンロード",
     "details": "更新内容とアップデート方法",
     "back": "ホームへ戻る",
@@ -299,6 +308,8 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "今回の修正",
         "items": [
+          "Dorami によるメール確認付き登録、アカウント管理、デバイス認証と4種類の買い切りプランに対応。",
+          "購入履歴を表形式にし、支払い日時、金額と状態を表示。登録メールの送信状態とエラー表示を改善し、画面の文言を簡潔にしました。",
           "PRO と端末登録が有効なのに、端末の有効化を繰り返し求められる問題を修正しました。接続時に端末ライセンスを自動更新し、既存の認証サービスに対応します。",
           "起動時に書庫アイコンが消える問題と、ホバー・選択時の色を修正しました。",
           "PDF 文字認識ウィンドウをアプリと同じクリーム色にし、試しに数ページを選ぶ案内を削除しました。"
@@ -354,7 +365,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "업데이트",
     "badge": "Windows 업데이트",
     "noticeTitle": "버전 2.0을 다운로드할 수 있습니다",
-    "noticeBody": "2026년 11월 21일 업데이트. 로컬 음성, 스캔 PDF 문자 인식, 라이선스 및 화면 수정.",
+    "noticeBody": "2026년 12월 3일 업데이트. 가입, PRO 구매, 기기 인증 및 구매 내역을 개선했습니다.",
     "download": "최신 Windows 버전 다운로드",
     "details": "업데이트 내용 및 설치 방법",
     "back": "홈으로 돌아가기",
@@ -366,6 +377,8 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "이번 수정 사항",
         "items": [
+          "Dorami를 통한 이메일 인증 가입, 계정 관리, 기기 인증 및 네 가지 일회성 결제 플랜을 지원합니다.",
+          "구매 내역에 결제 날짜, 시간, 금액과 상태를 표로 표시합니다. 인증 메일 상태와 오류 안내를 개선하고 계정 및 결제 문구를 간결하게 정리했습니다.",
           "PRO 이용 기간과 기기 연결이 유효한데도 기기 활성화를 반복해서 요구하는 문제를 수정했습니다. 온라인 상태에서 기기 라이선스를 자동 갱신하며 기존 인증 서비스와 호환됩니다.",
           "시작할 때 서재 아이콘이 사라지는 문제와 마우스 올림·선택 시 색상을 수정했습니다.",
           "PDF 문자 인식 창에 앱과 같은 크림색 배경을 적용하고 시험 인식 페이지 안내를 삭제했습니다."
