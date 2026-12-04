@@ -79,6 +79,11 @@ try {
   assert.equal(page.status, 200);
   assert.equal(page.headers.get("Cache-Control"), "no-store");
   assert.match(await page.text(), /Your account/);
+  const registerPage = await request('/account?mode=register');
+  assert.equal(registerPage.status, 200);
+  const registerHtml = await registerPage.text();
+  assert.ok(registerHtml.includes('Email verification code'));
+  assert.ok(registerHtml.includes('Create an account'));
   assert.match(await (await request("/")).text(), /\/account\?lang=en/);
   assert.equal((await request("/api/account/profile")).status, 401);
   assert.equal((await post("avatar", { avatar: null })).status, 401);

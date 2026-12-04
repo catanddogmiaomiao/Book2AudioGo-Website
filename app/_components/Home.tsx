@@ -6,6 +6,7 @@ import { iphoneGuideHref, localizedHref, type Lang } from "../_data/languages";
 import { guideText } from "../_data/guide-copy";
 import DiscoveryContent from "./DiscoveryContent";
 import UpdateNotice from "./UpdateNotice";
+import RegistrationOffer from "./RegistrationOffer";
 import { DOWNLOAD_URL as downloadUrl, releaseCopy } from "../_data/releases";
 
 export const homeCopy = {
@@ -92,8 +93,9 @@ export default function Home({ lang }: { lang: Lang }) {
   const art = heroArt[lang];
   return <main>
     <nav className="nav wrap"><a className="brand" href="#top"><span className="brandmark">B<span>▶</span></span><strong>Book2Audio <i>GO</i></strong></a><div className="navlinks">{t.nav.map((n,i)=><a key={n} href={localizedHref(["/features","/how-it-works","/formats"][i], lang)}>{n}</a>)}<a href={localizedHref("/updates", lang)}>{releaseCopy[lang].nav}</a><a href={`/local-tts/${lang}.html`}>{{ en: "Local TTS", zh: "本地 TTS", ja: "ローカル TTS", ko: "로컬 TTS", fr: "TTS local", es: "TTS local" }[lang]}</a></div><div className="accountNavControls"><a className="accountNavLink" href={`/account?lang=${lang}`}>{art.account}</a><MarketingLanguages lang={lang} path="/" /></div></nav>
-    <UpdateNotice lang={lang} />
+    <RegistrationOffer lang={lang} />
     <section className="hero wrap" id="top"><div className="heroCopy"><div className="pill"><span></span>{t.free}</div><p className="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1><p className="lead">{t.intro}</p><div className="actions"><a className="primary" href={downloadUrl}>▣&nbsp; {t.download}</a></div><p className="note">✓ {t.note}</p></div><div className="heroVisual" aria-hidden="true"><div className="orb one"></div><div className="orb two"></div><div className="book"><div className="bookTop"><span>BOOK 2 AUDIO</span><b>GO</b></div><div className="sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div className="bookTitle">{art.cover.map(line => <span key={line}>{line}</span>)}</div><div className="bookFoot"><span>EPUB · PDF · DOCX</span><strong>▶</strong></div></div><div className="miniPlayer"><button>▶</button><div><b>{art.chapter}</b><span>{art.caption}</span><em><i></i></em></div><small>12:48</small></div></div></section>
+    <UpdateNotice lang={lang} />
     <section className="cyclingSection" id="formats">
       <div className="cyclingImage" aria-hidden="true" />
       <div className="wrap cyclingContent">

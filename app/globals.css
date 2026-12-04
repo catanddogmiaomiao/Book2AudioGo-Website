@@ -94,3 +94,16 @@
   .storePlans { grid-template-columns: 1fr; }
   .storeLinks { justify-content: center; }
 }
+
+/* A single, prominent registration offer; follows the live promotion setting. */
+.registrationOffer{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:18px;padding:24px 30px;border-radius:14px;background:var(--teal);color:#fff;border:1px solid #0e6267}
+.registrationOfferLabel{margin:0 0 5px;color:#b9f5dc;font-size:12px;font-weight:650;letter-spacing:.06em}
+.registrationOffer h2{margin:0;font-size:clamp(25px,3vw,36px);font-weight:650;line-height:1.25;letter-spacing:-.6px}
+.registrationOffer h2 strong{color:var(--lime);font-weight:800;font-variant-numeric:tabular-nums}
+.registrationOfferDetail{margin:9px 0 0;color:#d6e9e5;font-size:13px;line-height:1.65}
+.registrationOfferAction{flex-shrink:0;display:inline-flex;justify-content:center;align-items:center;min-height:48px;max-width:100%;padding:13px 22px;border-radius:7px;background:var(--lime);color:var(--teal);font-size:14px;font-weight:750;text-decoration:none;text-align:center;transition:background .15s ease}
+.registrationOfferAction:hover{background:#e4ff97}
+.registrationOfferAction:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hero+.updateNotice{margin-top:0;margin-bottom:38px}
+@media(max-width:850px){.registrationOffer{align-items:flex-start;gap:20px;padding:23px 24px}.registrationOfferAction{max-width:220px;white-space:normal}}
+@media(max-width:520px){.registrationOffer{flex-direction:column;gap:18px;margin-top:10px;padding:22px 20px}.registrationOffer h2{font-size:28px}.registrationOfferAction{width:100%;max-width:none}.registrationOfferDetail{font-size:12px}.hero+.updateNotice{margin-bottom:24px}}

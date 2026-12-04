@@ -12,5 +12,5 @@ export async function generateMetadata() {
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
   const { mode } = await searchParams;
-  return <Account initialMode={mode === "reset" || mode === "recover" ? mode : "login"} />;
+  return <Account initialMode={mode === "reset" || mode === "recover" || mode === "register" ? mode : "login"} />;
 }
