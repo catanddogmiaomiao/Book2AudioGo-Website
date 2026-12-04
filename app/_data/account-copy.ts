@@ -1,6 +1,10 @@
 import { localize } from "./languages";
 
 export const accountCopy = {
+  "Register for {days} days of PRO. No card required; no automatic charge.": ["注册即赠送 {days} 天 PRO。无需银行卡，到期不自动扣款。","登録で PRO を{days}日間体験。カード不要、自動課金なし。","가입하면 PRO {days}일을 드립니다. 카드 등록과 자동 결제는 없습니다.","Inscrivez-vous pour {days} jours de PRO. Sans carte ni prélèvement automatique.","Regístrate para obtener {days} días de PRO. Sin tarjeta ni cobros automáticos."],
+  "PRO trial": ["PRO 体验中","PRO 体験中","PRO 체험 중","Essai PRO","Prueba PRO"],
+  "Registration gift: PRO until {date}. No automatic charge.": ["注册赠送：PRO 体验至 {date}，到期不自动扣款。","登録特典：{date}まで PRO を体験。自動課金なし。","가입 선물: {date}까지 PRO 체험. 자동 결제 없음.","Cadeau d’inscription : PRO jusqu’au {date}. Aucun prélèvement automatique.","Regalo de registro: PRO hasta {date}. Sin cobros automáticos."],
+  "Your registration PRO trial has ended. Your books and audio are kept.": ["注册赠送的 PRO 体验已到期，书库和音频均已保留。","登録特典の PRO 体験は終了しました。本棚と音声は保持されます。","가입 PRO 체험이 종료되었습니다. 서재와 오디오는 유지됩니다.","Votre essai PRO est terminé. Vos livres et fichiers audio sont conservés.","Tu prueba PRO ha terminado. Se conservan tus libros y audios."],
   "Avatar settings": ["头像设置","アバター設定","프로필 사진 설정","Paramètres de l’avatar","Ajustes del avatar"],
   "Upload avatar": ["上传头像","アバターをアップロード","프로필 사진 업로드","Importer un avatar","Subir avatar"],
   "Restore default avatar": ["恢复默认头像","既定のアバターに戻す","기본 프로필 사진 복원","Rétablir l’avatar par défaut","Restaurar el avatar predeterminado"],

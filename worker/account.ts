@@ -13,6 +13,7 @@ const routes: Record<string, { method: string; path: string; auth?: boolean; ses
   "/api/account/profile": { method: "GET", path: "/v1/account", auth: true },
   "/api/account/avatar": { method: "POST", path: "/v1/account/avatar", auth: true },
   "/api/account/policy": { method: "GET", path: "/v1/policy" },
+  "/api/account/registration-benefit": { method: "GET", path: "/v2/products/book2audiogo/registration-benefit" },
   "/api/account/login": { method: "POST", path: "/v1/auth/login", session: true },
   "/api/account/register": { method: "POST", path: "/v1/auth/register", session: true },
   "/api/account/email-code": { method: "POST", path: "/v1/auth/email-code" },

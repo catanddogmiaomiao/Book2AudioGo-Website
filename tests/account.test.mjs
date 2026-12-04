@@ -24,6 +24,10 @@ const worker = new Miniflare({
     const url = new URL(request.url);
     assert.equal(url.origin, account);
     assert.equal(request.headers.get("Cookie"), null);
+    if (url.pathname === "/v2/products/book2audiogo/registration-benefit") {
+      assert.equal(request.headers.get("Authorization"), null);
+      return Response.json({enabled:true,days:30});
+    }
     if (url.pathname === "/v1/auth/login" || url.pathname === "/v1/auth/register") {
       assert.equal(request.headers.get("Authorization"), null);
       assert.equal((await request.json()).username, user.username);
@@ -81,6 +85,9 @@ try {
   assert.equal((await post("login", { username: user.username }, "https://elsewhere.invalid")).status, 403);
   assert.equal((await post("login", { password: "a".repeat(17000) })).status, 400);
   assert.equal(requests, 0);
+  const registrationBenefit = await request('/api/account/registration-benefit');
+  assert.equal(registrationBenefit.status, 200);
+  assert.deepEqual(await registrationBenefit.json(), {enabled:true,days:30});
 
   const login = await post("login", { username: user.username, password: "synthetic" });
   assert.equal(login.status, 200, `Mock received ${requests} requests: ${await login.clone().text()}`);

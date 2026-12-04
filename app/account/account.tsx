@@ -12,6 +12,8 @@ type Profile = {
   user: { username: string };
   avatar?: string | null;
   plan: string;
+  registration_trial?: boolean;
+  registration_bonus?: {granted_at: number; expires_at: number; revoked_at: number | null} | null;
   expires_at: number | null;
   single_device_pro?: boolean;
   device_limit?: number;
@@ -82,6 +84,7 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
   const [problem, setProblem] = useState(false);
   const [resetToken, setResetToken] = useState("");
   const [resendAt, setResendAt] = useState(0);
+  const [registrationOffer, setRegistrationOffer] = useState<{enabled:boolean;days:number} | null>(null);
   const [now, setNow] = useState(0);
   const t = (key: Message, values?: Record<string, string | number>) => accountText(lang, key, values);
   const remaining = Math.max(0, Math.ceil((resendAt - now) / 1000));
@@ -98,6 +101,10 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     }
     let active = true;
+    api<{enabled:boolean;days:number}>("registration-benefit").then(
+      offer => { if (active && Number.isInteger(offer.days) && offer.days >= 1 && offer.days <= 365) setRegistrationOffer(offer); },
+      () => {},
+    );
     api<Profile>("profile").then(
       data => { if (active) setProfile(data); },
       error => {
@@ -299,6 +306,7 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
         <p>{mode === "recover" ? t("Enter your verified email to receive a password reset link.")
           : mode === "reset" && !resetToken ? t("Open the full link from your email or request a new one.")
           : t("Use the same Book2Audio GO account on the website and in the desktop app.")}</p>
+        {mode === "register" && registrationOffer?.enabled && <p role="note">{t("Register for {days} days of PRO. No card required; no automatic charge.", {days:registrationOffer.days})}</p>}
         <form key={mode} onSubmit={submit}><fieldset disabled={busy}>
           {(mode === "login" || mode === "register") && <label>{t("Username")}<input name="username" autoComplete="username" maxLength={254} required /></label>}
           {mode === "register" && <>
@@ -317,7 +325,7 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
             {lang !== "zh" && <small> ({t("Chinese original")})</small>}</span></label>}
           <button className="primary accountSubmit" disabled={(mode === "reset" && !resetToken) || (mode === "recover" && remaining > 0)}>
             {busy ? t("Connecting…") : mode === "login" ? t("Sign in")
-              : mode === "register" ? t("Create free account")
+              : mode === "register" ? t("Create an account")
               : mode === "recover" ? remaining ? `${remaining}s` : t("Send reset link")
               : t("Reset password")}</button>
         </fieldset></form>
@@ -352,7 +360,7 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
             }} />
           </details>
           <div><p className="eyebrow">{t("Signed in")}</p><h2>{profile.user.username}</h2></div>
-          <span className="pill">{profile.plan === "pro" ? "PRO" : t("Free")}</span>
+          <span className="pill">{profile.registration_trial ? t("PRO trial") : profile.plan === "pro" ? "PRO" : t("Free")}</span>
           {canUpgrade && <button className="primary accountSubmit" aria-expanded={upgradeOpen}
             onClick={() => setUpgradeOpen(!upgradeOpen)}>{t("Get PRO")}</button>}
           <button className="accountOutline" disabled={busy} onClick={() => void run(async () => {
@@ -387,7 +395,9 @@ export default function Account({ initialMode }: { initialMode: Mode }) {
             <button className="accountOutline" disabled={busy} onClick={() => void run(async () => {
               setProfile(await api<Profile>("profile"));
             })}>{t("Refresh records")}</button></div>
-          <p>{profile.single_device_pro ? t("One-device PRO license")
+          <p>{profile.registration_trial && profile.registration_bonus ? t("Registration gift: PRO until {date}. No automatic charge.", {date:date(profile.registration_bonus.expires_at)})
+            : profile.plan === "free" && profile.registration_bonus && !profile.registration_bonus.revoked_at && profile.registration_bonus.expires_at <= Date.now()/1000 ? t("Your registration PRO trial has ended. Your books and audio are kept.")
+            : profile.single_device_pro ? t("One-device PRO license")
             : profile.entitlements?.length ? t("Perpetual PRO license")
             : profile.plan === "pro" && profile.expires_at
               ? t("PRO until {date}", { date: date(profile.expires_at) })
