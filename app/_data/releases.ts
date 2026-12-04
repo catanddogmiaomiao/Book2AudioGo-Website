@@ -1,7 +1,7 @@
 import { htmlLang, type Lang } from "./languages";
 
 export const RELEASE_VERSION = "2.0";
-export const RELEASE_DATE = "2026-12-03";
+export const RELEASE_DATE = "2026-12-04";
 export const DOWNLOAD_FILE_URL = "https://downloads.book2audiogo.com/releases/2026-11-21/Book2AudioGo-2.0-windows-x64-setup.exe";
 export const DOWNLOAD_URL = "/download/windows";
 export const releaseDate = (lang: Lang) =>
@@ -20,7 +20,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "Mises à jour",
     "badge": "Mise à jour Windows",
     "noticeTitle": "La version 2.0 est disponible",
-    "noticeBody": "Mise à jour du 3 décembre 2026. Inscription, achats PRO, licences des appareils et historique améliorés.",
+    "noticeBody": "Mise à jour du 4 décembre 2026. Cadeau PRO à l’inscription et affichage amélioré de la fin d’essai.",
     "download": "Télécharger la dernière version Windows",
     "details": "Notes de version et instructions",
     "back": "Retour à l’accueil",
@@ -32,6 +32,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "Dernières corrections",
         "items": [
+          "Les nouveaux comptes avec e-mail vérifié peuvent recevoir un cadeau PRO selon la promotion active. Retour à la version gratuite à expiration, sans prélèvement automatique. Livres et fichiers audio exportés conservés.",
           "Dorami gère l’inscription avec vérification par e-mail, les comptes, les licences des appareils et quatre offres à paiement unique.",
           "L’historique affiche la date, l’heure, le montant et le statut du paiement dans un tableau. Messages d’inscription plus clairs et libellés simplifiés.",
           "Correction des demandes répétées d’activation pour certains utilisateurs dont le PRO et l’appareil associé étaient valides. La licence de l’appareil est renouvelée automatiquement en ligne avec le service existant.",
@@ -89,7 +90,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "Actualizaciones",
     "badge": "Actualización de Windows",
     "noticeTitle": "La versión 2.0 ya está disponible",
-    "noticeBody": "Actualizada el 3 de diciembre de 2026. Mejoras en registro, compras PRO, licencias de dispositivos e historial.",
+    "noticeBody": "Actualizada el 4 de diciembre de 2026. Regalos PRO al registrarse y mejoras en la información de prueba.",
     "download": "Descargar la última versión para Windows",
     "details": "Notas y pasos para actualizar",
     "back": "Volver al inicio",
@@ -101,6 +102,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "Últimas correcciones",
         "items": [
+          "Las cuentas nuevas con correo verificado pueden recibir PRO según la promoción activa. Al caducar, vuelven a la versión gratuita sin cobros automáticos. Se conservan los libros y audios exportados.",
           "Dorami gestiona el registro con correo verificado, las cuentas, las licencias de dispositivos y cuatro planes de pago único.",
           "El historial muestra fecha, hora, importe y estado del pago en una tabla. Mensajes de registro más claros y textos de cuenta y pago simplificados.",
           "Se corrigieron las solicitudes repetidas de activación para usuarios cuyo PRO y equipo vinculado seguían vigentes. La licencia del equipo se renueva automáticamente en línea y es compatible con el servicio existente.",
@@ -158,7 +160,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "更新日志",
     "badge": "Windows 更新",
     "noticeTitle": "2.0 正式版现已可下载",
-    "noticeBody": "2026 年 12 月 3 日更新。账号注册、PRO 购买、设备授权和购买记录体验更新。",
+    "noticeBody": "2026 年 12 月 4 日更新。新增注册赠送 PRO，完善体验到期与账号状态显示。",
     "download": "下载最新版 Windows 版",
     "details": "查看更新日志与升级方法",
     "back": "返回首页",
@@ -170,6 +172,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "本次修复",
         "items": [
+          "新增邮箱验证注册赠送 PRO，由活动设置决定是否开启及天数。体验期间可使用 PRO，到期恢复免费版，不自动扣款；保留书库与已导出音频。",
           "账号服务接入 Dorami，支持邮箱验证注册、账号管理、设备授权，以及四档一次性付款方案。",
           "购买记录以表格展示付款日期、时间、实付金额与状态；完善注册发送状态及错误提示，简化账号和结账文案。",
           "修复部分 PRO 用户授权仍有效、设备已绑定，却反复要求启用设备的问题。联网时自动更新本机授权，并兼容现有授权服务。",
@@ -227,7 +230,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "Updates",
     "badge": "Windows update",
     "noticeTitle": "Version 2.0 is available",
-    "noticeBody": "Updated December 3, 2026. Improvements to registration, Pro purchases, device licensing and purchase history.",
+    "noticeBody": "Updated December 4, 2026. Registration PRO gifts and clearer trial expiry and account status.",
     "download": "Download the latest Windows build",
     "details": "Release notes and upgrade steps",
     "back": "Back to home",
@@ -239,6 +242,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "Latest fixes",
         "items": [
+          "New verified-email accounts can receive a PRO registration gift according to the active promotion. The trial returns to Free at expiry with no automatic charge; books and exported audio are kept.",
           "Dorami powers verified-email registration, account management, device licensing and four one-time Pro purchase options.",
           "Purchase history shows payment date, time, amount and status in a table. Clearer registration email states and simpler account and checkout labels.",
           "Fixed repeated device-activation prompts for some PRO users whose membership and device binding were still valid. Device licenses renew automatically online and work with the existing license service.",
@@ -296,7 +300,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "更新情報",
     "badge": "Windows 版の更新",
     "noticeTitle": "バージョン 2.0 を公開しました",
-    "noticeBody": "2026年12月3日更新。アカウント登録、PRO 購入、デバイス認証と購入履歴を改善。",
+    "noticeBody": "2026年12月4日更新。登録特典の PRO 体験と、有効期限・アカウント状態の表示を追加。",
     "download": "最新版 Windows 版をダウンロード",
     "details": "更新内容とアップデート方法",
     "back": "ホームへ戻る",
@@ -308,6 +312,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "今回の修正",
         "items": [
+          "メール確認付きの新規登録に PRO 特典を追加。有無と期間は活動設定によります。終了後は無料版に戻り、自動課金はありません。本棚と書き出した音声は保持されます。",
           "Dorami によるメール確認付き登録、アカウント管理、デバイス認証と4種類の買い切りプランに対応。",
           "購入履歴を表形式にし、支払い日時、金額と状態を表示。登録メールの送信状態とエラー表示を改善し、画面の文言を簡潔にしました。",
           "PRO と端末登録が有効なのに、端末の有効化を繰り返し求められる問題を修正しました。接続時に端末ライセンスを自動更新し、既存の認証サービスに対応します。",
@@ -365,7 +370,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
     "nav": "업데이트",
     "badge": "Windows 업데이트",
     "noticeTitle": "버전 2.0을 다운로드할 수 있습니다",
-    "noticeBody": "2026년 12월 3일 업데이트. 가입, PRO 구매, 기기 인증 및 구매 내역을 개선했습니다.",
+    "noticeBody": "2026년 12월 4일 업데이트. 가입 PRO 선물과 체험 만료 및 계정 상태 표시를 추가했습니다.",
     "download": "최신 Windows 버전 다운로드",
     "details": "업데이트 내용 및 설치 방법",
     "back": "홈으로 돌아가기",
@@ -377,6 +382,7 @@ export const releaseCopy: Record<Lang, ReleaseCopy> = {
       {
         "title": "이번 수정 사항",
         "items": [
+          "이메일 인증 신규 가입자에게 활동 설정에 따라 PRO 체험을 제공합니다. 만료 시 무료 버전으로 돌아가며 자동 결제는 없습니다. 서재와 내보낸 오디오는 유지됩니다.",
           "Dorami를 통한 이메일 인증 가입, 계정 관리, 기기 인증 및 네 가지 일회성 결제 플랜을 지원합니다.",
           "구매 내역에 결제 날짜, 시간, 금액과 상태를 표로 표시합니다. 인증 메일 상태와 오류 안내를 개선하고 계정 및 결제 문구를 간결하게 정리했습니다.",
           "PRO 이용 기간과 기기 연결이 유효한데도 기기 활성화를 반복해서 요구하는 문제를 수정했습니다. 온라인 상태에서 기기 라이선스를 자동 갱신하며 기존 인증 서비스와 호환됩니다.",

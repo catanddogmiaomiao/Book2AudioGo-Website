@@ -79,7 +79,7 @@ try {
     const localizedUpdates = await worker.dispatchFetch(`https://book2audiogo.com/updates?lang=${lang}`);
     assert.equal(localizedUpdates.status, 200);
     const localizedHtml = await localizedUpdates.text();
-    for (const text of ["Book2Audio GO 2.0", "Kokoro", "Qwen3-TTS", "1.2.0", "2026-12-03", "Dorami"]) {
+    for (const text of ["Book2Audio GO 2.0", "Kokoro", "Qwen3-TTS", "1.2.0", "2026-12-04", "Dorami"]) {
       assert.ok(localizedHtml.includes(text), `Release notes ${lang} missing: ${text}`);
     }
   }
