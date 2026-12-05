@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { localizedHref, type Lang } from "../_data/languages";
+import { DOWNLOAD_URL } from "../_data/releases";
 
 const copy = {
   en: { label: "A welcome gift for new accounts", before: "", after: " days of PRO, free", detail: "Verify your email to start. No card required. No automatic charge.", action: "Register for free" },
@@ -31,12 +32,16 @@ export default function RegistrationOffer({ lang }: { lang: Lang }) {
   }, []);
   if (days === null) return null;
   const t = copy[lang];
+  const download = {en:"Download for Windows",zh:"下载 Windows 版",ja:"Windows 版をダウンロード",ko:"Windows 버전 다운로드",fr:"Télécharger pour Windows",es:"Descargar para Windows"}[lang];
   return <aside className="registrationOffer wrap" aria-labelledby="registrationOfferTitle">
     <div className="registrationOfferCopy">
       <p className="registrationOfferLabel">{t.label}</p>
       <h2 id="registrationOfferTitle">{t.before}<strong>{days}</strong>{t.after}</h2>
       <p className="registrationOfferDetail">{t.detail}</p>
     </div>
-    <a className="registrationOfferAction" href={localizedHref("/account?mode=register", lang)}>{t.action}</a>
+    <div className="registrationOfferActions">
+      <a className="registrationOfferAction" href={localizedHref("/account?mode=register", lang)}>{t.action}</a>
+      <a className="registrationOfferAction registrationOfferDownload" href={DOWNLOAD_URL}>{download}</a>
+    </div>
   </aside>;
 }
